@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ember & Oak (Fine Dining)</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand">
+    <div class="brand-logo">
+      <img src="images/logo.png" alt="Ember & Oak Logo"
+           onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-fire\'></i>';">
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">Ember & Oak</span>
+      <span class="brand-tagline">Fine Dining</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Reserve</a></li>
+  </ul>
+  <button class="reserve-nav-btn" onclick="scrollToSection('#contact')">Reserve a Table</button>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Toggle menu">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-pre">cotonou, Benin Republic</p>
+    <h1 class="hero-title">Where Fire<br/><em>Meets Flavor</em></h1>
+    <p class="hero-desc">An intimate dining experience built on wood-fired mastery, seasonal ingredients, and stories worth telling.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn-outline">Reserve Now</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll Down</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-img-grid">
+      <div class="about-img about-img-1">
+        <img src="images/chef.jpg" alt="Chef Marco Rivera"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-user-chef\'></i><span>Place your photo here<br/><small>images/chef.jpg</small></span>';">
+      </div>
+      <div class="about-img about-img-2">
+        <img src="images/ingredients.jpg" alt="Seasonal Ingredients"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-seedling\'></i><span>Place your photo here<br/><small>images/ingredients.jpg</small></span>';">
+      </div>
+      <div class="about-img about-img-3">
+        <img src="images/dish.jpg" alt="Signature Dish"
+             onerror="this.style.display='none';this.parentElement.innerHTML='<i class=\'fas fa-utensils\'></i><span>Place your photo here<br/><small>images/dish.jpg</small></span>';">
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-label">Our Story</span>
+      <h2>Passion on Every<br/>Plate</h2>
+      <p>Ember & Oak was born from a love of live fire and honest ingredients. Chef Marco Rivera trained under Michelin-starred kitchens across Europe before returning home to share his vision — food that evokes memory, warmth, and wonder.</p>
+      <p>Every dish begins with a relationship: with local farmers, with the seasons, and with the ancient craft of cooking over an open flame.</p>
+      <div class="about-stats">
+        <div class="about-stat"><span>12+</span><small>Years of Craft</small></div>
+        <div class="about-stat"><span>40+</span><small>Seasonal Dishes</small></div>
+        <div class="about-stat"><span>★ 4.9</span><small>Guest Rating</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Culinary Journey</span>
+      <h2>Our Menu</h2>
+      <p>Each dish changes with the season. What follows is our current offering.</p>
+    </div>
+    <div class="menu-tabs" id="menuTabs">
+      <button class="menu-tab active" onclick="showCategory('starters', this)">Starters</button>
+      <button class="menu-tab" onclick="showCategory('mains', this)">Mains</button>
+      <button class="menu-tab" onclick="showCategory('desserts', this)">Desserts</button>
+      <button class="menu-tab" onclick="showCategory('drinks', this)">Drinks</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+  </div>
+</section>
+
+<!-- SPECIALS -->
+<section class="specials">
+  <div class="specials-container">
+    <div class="specials-layout">
+      <!-- Left: main dish image -->
+      <div class="specials-main-image">
+        <img src="images/specials.jpg" alt="Tonight's Special Dish" class="specials-food-img"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="img-placeholder specials-ph" style="display: none;">
+          <i class="fas fa-utensils"></i>
+          <span>Place your photo here<br/><small>images/specials.jpg</small></span>
+        </div>
+      </div>
+
+      <!-- Right: wine image + card -->
+      <div class="specials-sidebar">
+        <div class="specials-small-img">
+          <img src="images/wine.jpg" alt="Wine pairing"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="img-placeholder wine-ph" style="display: none;">
+            <i class="fas fa-wine-glass-alt"></i>
+            <span>Place your photo here<br/><small>images/wine.jpg</small></span>
+          </div>
+        </div>
+
+        <div class="section-corner-card">
+          <span class="section-label">Chef's Choice</span>
+          <h2>Tonight's Special</h2>
+          <div class="specials-dish">
+            <div class="dish-details">
+              <p class="dish-desc">Wood-fired Prime Ribeye with truffle jus, roasted heritage carrots, and potato gratin, available tonight only, paired with our sommelier's wine selection.</p>
+              <div class="dish-price">$89 <span>per person · wine included</span></div>
+            </div>
+          </div>
+          <a href="#contact" class="btn-primary">Reserve Your Spot</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label">Atmosphere</span>
+      <h2>The Experience</h2>
+    </div>
+
+    <div class="gallery-grid">
+      <!-- Large image: Live Fire Kitchen -->
+      <div class="gallery-item g-large">
+        <img src="images/gallery-fire.jpg" alt="Live Fire Kitchen" class="gallery-media"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gallery-placeholder" style="display: none;">
+          <i class="fas fa-image"></i>
+          <span>Image Placeholder</span>
+          <small>images/gallery-fire.jpg</small>
+        </div>
+        <div class="gallery-label"><i class="fas fa-fire"></i> Live Fire Kitchen</div>
+      </div>
+
+      <!-- Image: Garden Herbs -->
+      <div class="gallery-item">
+        <img src="images/gallery-herbs.jpg" alt="Garden Herbs" class="gallery-media"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gallery-placeholder" style="display: none;">
+          <i class="fas fa-image"></i>
+          <span>Image Placeholder</span>
+          <small>images/gallery-herbs.jpg</small>
+        </div>
+        <div class="gallery-label"><i class="fas fa-leaf"></i> Garden Herbs</div>
+      </div>
+
+      <!-- Video: Wine Cellar Tour -->
+      <div class="gallery-item gallery-video-item">
+        <video src="video/winecellar.mp4" class="gallery-media gallery-video" muted loop playsinline autoplay></video>
+        <div class="gallery-placeholder gallery-placeholder-video" style="display: none;">
+          <i class="fas fa-play-circle"></i>
+          <span>Video Placeholder</span>
+          <small>video/winecellar.mp4</small>
+        </div>
+        <div class="gallery-label"><i class="fas fa-play"></i> Wine Cellar Tour</div>
+      </div>
+
+      <!-- Image: Private Dining -->
+      <div class="gallery-item">
+        <img src="images/gallery-dining.jpg" alt="Private Dining" class="gallery-media"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="gallery-placeholder" style="display: none;">
+          <i class="fas fa-image"></i>
+          <span>Image Placeholder</span>
+          <small>images/gallery-dining.jpg</small>
+        </div>
+        <div class="gallery-label"><i class="fas fa-moon"></i> Private Dining</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="contact">
+  <div class="container">
+    <div class="reservation-grid">
+      <div class="reservation-info">
+        <span class="section-label">Visit Us</span>
+        <h2>Reserve Your<br/>Experience</h2>
+        <div class="info-items">
+          <div class="info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div><strong>Location</strong><span>12 Avontru, Contonou</span></div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-clock"></i>
+            <div><strong>Hours</strong><span>Tue – Sun: 6PM – 11PM</span></div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-phone"></i>
+            <div><strong>Phone</strong><span>+234 906 721 6352</span></div>
+          </div>
+          <div class="info-item">
+            <i class="fas fa-envelope"></i>
+            <div><strong>Email</strong><span>nexcraftcreativestudio@gmail.com</span></div>
+          </div>
+        </div>
+      </div>
+      <form class="reservation-form" onsubmit="handleReservation(event)">
+        <h3>Book a Table</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="resName" required/>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="resEmail"  required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="resDate">Date</label>
+            <input type="date" id="resDate" required/>
+          </div>
+          <div class="form-group">
+            <label for="resTime">Time</label>
+            <select id="resTime" required>
+              <option value="">Select time</option>
+              <option>6:00 PM</option>
+              <option>6:30 PM</option>
+              <option>7:00 PM</option>
+              <option>7:30 PM</option>
+              <option>8:00 PM</option>
+              <option>8:30 PM</option>
+              <option>9:00 PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="resGuests">Guests</label>
+          <select id="resGuests" required>
+            <option>1 Guest</option>
+            <option>2 Guests</option>
+            <option>3 Guests</option>
+            <option>4 Guests</option>
+            <option>5-6 Guests</option>
+            <option>Private Event (7+)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="resNotes" placeholder="Dietary requirements, occasion, seating preferences..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <span class="brand-name">Ember & Oak</span>
+        <p>Fine dining rooted in fire, season, and soul.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Reserve</a>
+      </div>
+      <div class="footer-social">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 Ember & Oak. All rights reserved.</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
